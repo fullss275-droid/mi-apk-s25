@@ -1,27 +1,17 @@
-name: Build APK
+[app]
+title = Mi App S25
+package.name = miapps25
+package.domain = org.miapp
+source.dir = .
+source.include_exts = py,png,jpg,kv,atlas
+version = 0.1
+requirements = python3,kivy
+orientation = portrait
+fullscreen = 0
+android.api = 33
+android.minapi = 21
+android.archs = arm64-v8a
 
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-22.04
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Build with Buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
-        id: buildozer
-        with:
-          command: buildozer android debug
-          buildozer_version: stable
-
-      - name: Upload APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: mi-app-apk
-          path: ${{ steps.buildozer.outputs.filename }}
+[buildozer]
+log_level = 2
+warn_on_root = 1
